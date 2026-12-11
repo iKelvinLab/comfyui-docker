@@ -3,10 +3,10 @@
 #
 # Build the base image first, then:
 #   docker build --platform linux/amd64 -f custom-nodes.dockerfile \
-#     --build-arg BASE_IMAGE=comfyui:v0.39.0-cu130 \
-#     -t comfyui:v0.39.0-cu130-custom .
+#     --build-arg BASE_IMAGE=comfyui:v0.46.0-cu130 \
+#     -t comfyui:v0.46.0-cu130-custom .
 
-ARG BASE_IMAGE=comfyui:v0.39.0-cu130
+ARG BASE_IMAGE=comfyui:v0.46.0-cu130
 FROM ${BASE_IMAGE}
 
 # Optional pip mirror for local builds, e.g.
