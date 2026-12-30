@@ -37,6 +37,7 @@ jobs:
           {
             echo "IMAGE=ghcr.io/${owner}/comfyui"
             echo "VERSION_TAG=${version}-cu130"
+            echo "COMMIT_TAG=${GITHUB_SHA::7}"
           } >> "$GITHUB_ENV"
 
       - uses: docker/setup-buildx-action@v3
@@ -69,7 +70,10 @@ jobs:
           push: true
           build-args: |
             BASE_IMAGE=${{ env.IMAGE }}:${{ env.VERSION_TAG }}
+          # The commit tag is never overwritten; the two below float to the
+          # latest build.
           tags: |
+            ${{ env.IMAGE }}:${{ env.VERSION_TAG }}-custom-${{ env.COMMIT_TAG }}
             ${{ env.IMAGE }}:${{ env.VERSION_TAG }}-custom
             ${{ env.IMAGE }}:cu130-custom
           cache-from: type=gha
